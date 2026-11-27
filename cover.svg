@@ -1,38 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Capa de modelo de jogo">
+<svg xmlns="http://w3.org" viewBox="0 0 800 450" width="800" height="450">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0b1120" />
-      <stop offset="1" stop-color="#1e3a8a" />
+    <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#7dd3fc" />
     </linearGradient>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.07" />
-    </pattern>
   </defs>
 
-  <rect width="800" height="450" fill="url(#bg)" />
-  <rect width="800" height="450" fill="url(#grid)" />
-  <circle cx="690" cy="60" r="150" fill="#3b82f6" opacity="0.2" />
+  <!-- Céu e Sol -->
+  <rect width="800" height="450" fill="url(#ceu)" />
+  <circle cx="660" cy="95" r="46" fill="#fde047" />
 
-  <g font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
-    <text x="56" y="72" fill="#93c5fd" font-size="15" font-weight="800" letter-spacing="4">JOGOS VR</text>
+  <!-- Mar e Areia -->
+  <rect x="0" y="310" width="800" height="40" fill="#0369a1" />
+  <rect x="0" y="350" width="800" height="100" fill="#fcd34d" />
+  <rect x="40" y="362" width="720" height="6" fill="#ffffff" />
 
-    <g transform="translate(520 130)">
-      <circle cx="90" cy="90" r="86" fill="none" stroke="#334155" stroke-width="14" />
-      <circle cx="90" cy="90" r="56" fill="none" stroke="#f59e0b" stroke-width="14" />
-      <circle cx="90" cy="90" r="26" fill="#3b82f6" />
-      <circle cx="90" cy="90" r="8" fill="#ffffff" />
-    </g>
+  <!-- Rede Central -->
+  <rect x="395" y="210" width="10" height="140" fill="#475569" />
+  <rect x="392" y="210" width="16" height="85" fill="#f8fafc" />
 
-    <text x="56" y="280" fill="#ffffff" font-size="54" font-weight="900" letter-spacing="-1.5">Seu jogo aqui</text>
-    <text x="58" y="320" fill="#bfdbfe" font-size="19" font-weight="600">Copie esta pasta, troque o conteúdo e entregue.</text>
+  <!-- Jogador Azul e Bot Vermelho -->
+  <circle cx="220" cy="315" r="34" fill="#2563eb" stroke="#1e3a8a" stroke-width="4" />
+  <circle cx="232" cy="308" r="5" fill="#ffffff" />
+  <circle cx="580" cy="315" r="34" fill="#dc2626" stroke="#7f1d1d" stroke-width="4" />
+  <circle cx="568" cy="308" r="5" fill="#ffffff" />
 
-    <g transform="translate(58 352)">
-      <rect width="128" height="34" rx="17" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.2" />
-      <text x="64" y="22" fill="#e2e8f0" font-size="12" font-weight="700" text-anchor="middle">pasta-modelo</text>
-    </g>
-    <g transform="translate(198 352)">
-      <rect width="150" height="34" rx="17" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.2" />
-      <text x="75" y="22" fill="#e2e8f0" font-size="12" font-weight="700" text-anchor="middle">HTML + CSS + JS</text>
-    </g>
-  </g>
+  <!-- Bola de Vôlei no Ar -->
+  <circle cx="400" cy="145" r="24" fill="#fef08a" stroke="#0f172a" stroke-width="3" />
+  <path d="M 382 135 Q 400 155 420 138" fill="none" stroke="#2563eb" stroke-width="5" />
+
+  <!-- Título do Jogo -->
+  <rect x="170" y="28" width="460" height="68" rx="16" fill="#0f172a" opacity="0.88" />
+  <text x="400" y="72" font-family="sans-serif" font-size="34" font-weight="bold" fill="#ffffff" text-anchor="middle">SOMENTE VOLEIBOL</text>
 </svg>
