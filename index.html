@@ -1,48 +1,90 @@
-<!doctype html>
-<html lang="pt-BR" data-theme="light">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <title>Modelo de Jogo — Jogos VR</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="app">
-      <header class="top">
-        <div>
-          <span class="kicker">Modelo</span>
-          <h1 id="title">Clique no Alvo</h1>
-          <p class="subtitle">Troque este jogo pelo seu. O contrato já está pronto.</p>
-        </div>
-        <button id="restart" class="btn" type="button">Reiniciar</button>
-      </header>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Somente Voleibol</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container-jogo">
+    <!-- Cabeçalho com placar e controles rápidos -->
+    <header class="placar-topo">
+      <div class="info-time">
+        <span class="nome-time">Você</span>
+        <span id="pontos-jogador" class="pontuacao">0</span>
+      </div>
 
-      <main>
-        <div class="hud">
-          <span class="pill">Alvos: <strong id="score">0</strong>/<span id="total">10</span></span>
-          <span class="pill">Tempo: <strong id="timer">0,0s</strong></span>
-        </div>
+      <div class="centro-placar">
+        <h1 class="titulo-jogo">Somente Voleibol</h1>
+        <span class="meta-pontos">Quem fizer 7 vence</span>
+      </div>
 
-        <div id="board" class="board" aria-label="Área do jogo">
-          <p id="start-hint" class="start-hint">Clique no alvo para começar</p>
-        </div>
-      </main>
+      <div class="info-time">
+        <span class="nome-time">Bot</span>
+        <span id="pontos-bot" class="pontuacao">0</span>
+      </div>
+    </header>
 
-      <footer class="bottom">
-        <p>Este é o arquivo <code>game.js</code>. Leia os comentários e adapte.</p>
-      </footer>
+    <!-- Barra de ferramentas com acessibilidade e som/tema -->
+    <div class="barra-opcoes">
+      <button id="btn-tema" class="btn-pequeno" type="button" aria-label="Alternar tema claro ou escuro">
+        Tema: Claro
+      </button>
+      <button id="btn-animacao" class="btn-pequeno" type="button" aria-label="Alternar efeitos visuais">
+        Efeitos: Ligado
+      </button>
+      <button id="btn-ajuda" class="btn-pequeno" type="button" aria-label="Ver instruções">
+        Como Jogar
+      </button>
     </div>
 
-    <div id="result" class="overlay" hidden>
-      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
-        <div class="modal-icon" aria-hidden="true">🎯</div>
-        <h2 id="result-title">Muito bem!</h2>
-        <p id="result-text">Você concluiu o jogo.</p>
-        <button id="play-again" class="btn btn-primary full" type="button">Jogar de novo</button>
+    <!-- Área principal onde o jogo acontece -->
+    <div class="area-quadra">
+      <canvas id="tela-jogo" width="800" height="450"></canvas>
+
+      <!-- Mensagem rápida de ponto ou falta no meio da partida -->
+      <div id="aviso-rodada" class="aviso-flutuante escondido" aria-live="polite">
+        Ponto!
+      </div>
+
+      <!-- Tela inicial sobreposta -->
+      <div id="tela-inicio" class="sobreposicao">
+        <div class="cartao-modal">
+          <h2>Somente Voleibol</h2>
+          <p>Partida 1 contra 1 na areia. Primeiro a fazer <strong>7 pontos</strong> ganha!</p>
+          <ul class="lista-controles">
+            <li><strong>A / D</strong> ou <strong>Setas</strong>: Mover na areia</li>
+            <li><strong>W</strong> ou <strong>Espaço</strong>: Pular</li>
+            <li><strong>Mouse / Toque</strong>: Mirar e clicar para bater na bola</li>
+          </ul>
+          <button id="btn-iniciar" class="btn-principal" type="button">Jogar Agora</button>
+        </div>
+      </div>
+
+      <!-- Tela de fim de jogo -->
+      <div id="tela-fim" class="sobreposicao escondido">
+        <div class="cartao-modal">
+          <h2 id="titulo-fim">Fim de Jogo!</h2>
+          <p id="texto-fim">Placar final: 7 x 4</p>
+          <button id="btn-reiniciar" class="btn-principal" type="button">Jogar Novamente</button>
+        </div>
       </div>
     </div>
 
-    <script src="game.js"></script>
-  </body>
+    <!-- Controles na tela para celular ou quem preferir clicar -->
+    <section class="controles-mobile" aria-label="Controles na tela">
+      <div class="grupo-direcao">
+        <button id="btn-esquerda" class="btn-controle" type="button" aria-label="Mover para esquerda">◀</button>
+        <button id="btn-direita" class="btn-controle" type="button" aria-label="Mover para direita">▶</button>
+      </div>
+      <p class="dica-toque">Toque na quadra para mirar e bater!</p>
+      <div class="grupo-acao">
+        <button id="btn-pular" class="btn-controle btn-pulo" type="button" aria-label="Pular">Pular ▲</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
 </html>

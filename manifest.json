@@ -1,16 +1,16 @@
 {
-  "slug": "meu-jogo",
-  "title": "Nome do meu jogo",
-  "author": "Seu nome",
-  "authorClass": "Sua turma",
-  "discipline": "Matemática",
-  "grades": ["6º", "7º"],
-  "tags": ["palavra-chave", "outra-palavra"],
-  "description": "Uma frase curta que explica o que o jogo ensina.",
-  "instructions": "Como jogar, em uma ou duas frases.",
-  "duration": 5,
+  "slug": "somente-voleibol",
+  "title": "Somente Voleibol",
+  "author": "Aluno",
+  "authorClass": "8-A",
+  "discipline": "Educação Física",
+  "grades": ["6º ano", "7º ano", "8º ano", "9º ano"],
+  "tags": ["voleibol", "esporte", "volei de praia", "arcade"],
+  "description": "Partida rápida de vôlei de praia 1 contra 1. Movimente-se com WASD e mire com o mouse para sacar, defender e cortar.",
+  "instructions": "Use A e D (ou setas) para andar, W ou Espaço para pular e clique com o mouse na direção desejada para bater na bola. Quem fizer 7 pontos vence!",
+  "duration": "2-4 min",
   "version": "1.0.0",
   "entry": "index.html",
   "cover": "cover.svg",
-  "createdAt": "2026-11-02"
+  "createdAt": "2026-11-27"
 }
